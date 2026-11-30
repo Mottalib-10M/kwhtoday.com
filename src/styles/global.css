@@ -40,6 +40,10 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   main :not(.overflow-x-auto) > table { display: block; }
   .tableau-defile { box-shadow: inset -14px 0 12px -12px rgb(0 0 0 / .3); }
   .tableau-defile.fin { box-shadow: none; }
+  /* Indice écrit (check-rendu 10) : l'ombre seule ne disait pas qu'on peut faire glisser. */
+  [data-indice-defilement]::before { content: "→ swipe to see the whole table"; display: block; position: sticky; left: 0; padding: .25rem 0; font-size: .8rem; color: #475569; }
+  :lang(de) [data-indice-defilement]::before { content: "→ Tabelle seitlich verschieben"; }
+  :lang(nl) [data-indice-defilement]::before { content: "→ schuif de tabel opzij"; }
 }
 
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
@@ -130,5 +134,8 @@ main :is(p, li, td, .prose) a { text-underline-offset: 5px !important; }
 /* Le bandeau remonte jusqu'à l'en-tête (plus de bande blanche au-dessus du titre) ; le fil d'Ariane passe devant, en blanc. */
 main header[class^="mb-"] { border-image-outset: 3.25rem 100vmax 0 !important; }
 main header[class^="mb-"]:has(~ :is([data-outil], astro-island)) { border-image-outset: 3.25rem 100vmax 7rem !important; }
-#main-content > div:has(> nav[aria-label="Breadcrumb"]) { position:relative; z-index:1; }
-#main-content:has(header[class^="mb-"] > h1) nav[aria-label="Breadcrumb"] :is(a,span,li,ol) { color:#fff !important; }
+/* Fil d'Ariane repéré par [data-fil] : aria-label="Breadcrumb" ratait les pages allemandes (« Brotkrumen ») et néerlandaises (« Kruimelpad »). */
+#main-content > div[data-fil] { position:relative; z-index:1; }
+/* Le ruban du fil d'Ariane est peint de la couleur du bandeau (même border-image) : il en fait partie, sans dépendre du débord du titre. */
+#main-content:has(header[class^="mb-"] > h1) > div[data-fil] { border-image: linear-gradient(#1A1A1A 0 0) fill 0 / 0 / 0 100vmax; }
+#main-content:has(header[class^="mb-"] > h1) [data-fil], #main-content:has(header[class^="mb-"] > h1) [data-fil] * { color:#fff !important; }
