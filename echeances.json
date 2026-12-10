@@ -1,0 +1,9 @@
+[
+  {"page": "/nl/energiebelasting-2026/", "chiffre": "Energiebelasting 2027 (8,80 ct/kWh, 61,63 ct/m³, vermindering 519,58 €), sous réserve de l'Eerste Kamer ; même annonce sur /nl/, /en/, /en/energy-tax-netherlands-2026/", "source": "https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027 (vote le 15 décembre 2026), puis Belastingdienst", "relireLe": "2026-12-16"},
+  {"page": "/de/", "chiffre": "Netzentgelte 2027 définitifs des gestionnaires de réseau (§ 20 EnWG)", "source": "Bundesnetzagentur, Preise und Abschläge ; feuilles de prix des gestionnaires", "relireLe": "2027-01-04"},
+  {"page": "/en/", "chiffre": "Netzentgelte 2027 définitifs des gestionnaires de réseau (§ 20 EnWG)", "source": "Bundesnetzagentur, Preise und Abschläge ; feuilles de prix des gestionnaires", "relireLe": "2027-01-04"},
+  {"page": "/de/einspeiseverguetung-2026/", "chiffre": "Règle qui succède à l'EEG 2023 pour les mises en service à partir de 2027", "source": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html", "relireLe": "2027-01-04"},
+  {"page": "/nl/warmtepomp-kosten/", "chiffre": "ISDE 2027 : 120 €/kW pour l'air-eau, « nog niet definitief »", "source": "https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027", "relireLe": "2027-01-04"},
+  {"page": "/de/waermepumpe-kosten/", "chiffre": "KfW 458 : aide de base à 15 % et bonus UE de 15 % annoncés pour le 1er trimestre 2027 ; aussi sur /en/heat-pump-costs/", "source": "KfW, page du produit 458", "relireLe": "2027-02-01"},
+  {"page": "/nl/", "chiffre": "Nettarieven 2027 des gestionnaires néerlandais", "source": "ACM, netbeheerkosten ; tarievenbladen Liander, Stedin, Enexis", "relireLe": "2027-01-04"}
+]

@@ -2,7 +2,7 @@
 // un jour civil a exactement 92, 96 ou 100 quarts d'heure, la fraîcheur se contrôle.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { pruefeSerie, trous, quartsParJour, frische } from '../scripts/serie-pruefen.mjs';
+import { pruefeSerie, trous, trouJoursEntiers, quartsParJour, frische } from '../scripts/serie-pruefen.mjs';
 import { tageAus, vollstaendig } from '../src/lib/engine/tage';
 
 type C = [number, number];
@@ -31,6 +31,20 @@ describe('série SMARD : trous rejetés', () => {
   it('valeur hors limites SDAC ou non numérique : rejetée', () => {
     expect(() => pruefeSerie('NL', SAINE.map(([t, v], i) => [t, i === 10 ? 5000 : v]) as C[])).toThrow(/SDAC/);
     expect(() => pruefeSerie('NL', SAINE.map(([t, v], i) => [t, i === 10 ? NaN : v]) as C[])).toThrow(/invalide/);
+  });
+  it('jour civil entier absent à la source (21 novembre 2026, DE-LU et NL) : accepté', () => {
+    const s = serie(96 * 9, Date.UTC(2026, 10, 1, 23, 0)); // 2 au 10 novembre, sans changement d'heure
+    const sansJour = s.filter((_, i) => i < 96 * 2 || i >= 96 * 3); // 4 novembre absent en entier
+    expect(trous(sansJour)).toHaveLength(1);
+    expect(trouJoursEntiers(trous(sansJour)[0])).toBe(true);
+    expect(() => pruefeSerie('DE-LU', sansJour)).not.toThrow();
+    expect(tageAus(sansJour).map((t) => t.d)).not.toContain('2026-11-04');
+    expect(tageAus(sansJour).every(vollstaendig)).toBe(true);
+  });
+  it('trou qui ne couvre pas des jours entiers (journée et demie) : rejetée', () => {
+    const s = serie(96 * 10, Date.UTC(2026, 10, 1, 23, 0));
+    const trouee = s.filter((_, i) => i < 96 * 2 + 48 || i >= 96 * 4);
+    expect(() => pruefeSerie('DE-LU', trouee)).toThrow(/trous/);
   });
   it('moins de 7 jours : rejetée', () => {
     expect(() => pruefeSerie('PL', serie(96 * 3))).toThrow(/7 jours/);
@@ -76,7 +90,7 @@ describe('données collectées : sans trou, jours exacts', () => {
   for (const z of ['DE-LU', 'AT', 'NL', 'BE', 'PL']) {
     it(`${z} : série continue, 92/96/100 quarts par jour complet`, () => {
       const d = JSON.parse(readFileSync(new URL(`../src/data/prices/${z}.json`, import.meta.url), 'utf8'));
-      expect(trous(d.quarterHours)).toEqual([]);
+      expect(trous(d.quarterHours).filter((t) => !trouJoursEntiers(t))).toEqual([]);
       expect(() => pruefeSerie(z, d.quarterHours, { minJours: 28 })).not.toThrow();
     });
   }

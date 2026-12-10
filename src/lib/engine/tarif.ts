@@ -13,8 +13,8 @@ export const ZONES: Zone[] = ['DE-LU', 'NL', 'AT', 'BE', 'PL'];
 export type Land = 'DE' | 'NL' | 'AT' | 'BE' | 'PL';
 export const LAND_DER_ZONE: Record<Zone, Land> = { 'DE-LU': 'DE', NL: 'NL', AT: 'AT', BE: 'BE', PL: 'PL' };
 export type Gemeinde = keyof typeof P.de.konzessionsabgabe_ct;
-export type Bundesland = Exclude<keyof typeof P.de.netzentgelt2025_ct, '_quelle'>;
-export const BUNDESLAENDER = (Object.keys(P.de.netzentgelt2025_ct) as string[]).filter((k) => k !== '_quelle') as Bundesland[];
+export type Bundesland = Exclude<keyof typeof P.de.netzentgelt2026_ct, '_quelle'>;
+export const BUNDESLAENDER = (Object.keys(P.de.netzentgelt2026_ct) as string[]).filter((k) => k !== '_quelle') as Bundesland[];
 
 export interface Eingaben {
   /** Aufschlag des Anbieters (Arbeitspreis über Börse), netto, ct/kWh. NL : inkoopvergoeding. */
@@ -40,7 +40,7 @@ export function zerlegen(zone: Zone, spotEurMwh: number, e: Eingaben): Zerlegung
     const boerse = spotEnSousUnite(spotEurMwh);
     const teile = [
       { k: 'aufschlag', ct: e.aufschlag },
-      { k: 'netz', ct: e.netz ?? P.de.netzentgelt2025_ct.DE },
+      { k: 'netz', ct: e.netz ?? P.de.netzentgelt2026_ct.DE },
       { k: 'stromsteuer', ct: P.de.stromsteuer_ct },
       { k: 'umlagen', ct: umlagenDe() },
       { k: 'konzession', ct: P.de.konzessionsabgabe_ct[e.gemeinde ?? 'bis100000'] },

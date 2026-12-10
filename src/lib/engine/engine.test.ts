@@ -27,8 +27,8 @@ describe('prix final', () => {
     const z = zerlegen('DE-LU', 100, { aufschlag: 1.5, netz: 10, gemeinde: 'ueber500000' });
     expect(z.netto).toBeCloseTo(10 + 1.5 + 10 + 2.05 + 2.946 + 2.39, 9);
     expect(z.brutto).toBeCloseTo(z.netto * 1.19, 9);
-    // valeur par défaut du réseau : moyenne nationale 2025 du Monitoringbericht (10,72 ct)
-    expect(zerlegen('DE-LU', 0, { aufschlag: 0 }).teile.find((t) => t.k === 'netz')!.ct).toBe(10.72);
+    // valeur par défaut du réseau : moyenne nationale 2026 du Monitoringbericht (9,45 ct)
+    expect(zerlegen('DE-LU', 0, { aufschlag: 0 }).teile.find((t) => t.k === 'netz')!.ct).toBe(9.45);
   });
   it('Autriche, Belgique, Pologne : bourse + saisie, jamais de taxe inventée', () => {
     for (const z of ['AT', 'BE'] as const) {
@@ -48,7 +48,7 @@ describe('prix final', () => {
     expect(PAR.de.stromsteuer_ct).toBe(2.05);
     expect(PAR.de.konzessionsabgabe_ct).toEqual({ bis25000: 1.32, bis100000: 1.59, bis500000: 1.99, ueber500000: 2.39 });
     expect(PAR.nl.eb_gas_eur_m3).toBe(0.60066);
-    expect(PAR.de.netzentgelt2025_ct.HH).toBe(14.17);
+    expect(PAR.de.netzentgelt2026_ct.HH).toBe(11.76);
     for (const s of Object.values(PAR.sources)) expect(s.url).toMatch(/^https:\/\//);
   });
   it('prix négatif : la taxe reste due', () => {

@@ -4,7 +4,7 @@ import '../styles/global.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import Attribution from '../components/Attribution.astro';
 import { consentStrings } from '../data/consent-strings';
-import { SITE_URL, YEAR, LAST_UPDATED, BING_VERIFY_CODE, GOOGLE_VERIFY_CODE, CONSENT_MODE, GA4_ID, CLARITY_ID, THEME_COLOR, AUTHOR_NAME, SITE_NAMES, LANG_TAGS, OG_LOCALES, LOGO_SYMBOL } from '../data/site-config';
+import { SITE_URL, YEAR, PRICES_LOADED, BING_VERIFY_CODE, GOOGLE_VERIFY_CODE, CONSENT_MODE, GA4_ID, CLARITY_ID, THEME_COLOR, AUTHOR_NAME, SITE_NAMES, LANG_TAGS, OG_LOCALES, LOGO_SYMBOL } from '../data/site-config';
 import { t } from '../i18n/ui';
 import { altPaths, route, LOCALES, DEFAULT_LOCALE, type Locale } from '../i18n/routes';
 import { navCategories, navDirect, footerColumns, popularLinks } from '../i18n/nav';
@@ -167,7 +167,7 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
           <div class="flex flex-col items-center gap-2 text-center text-sm text-navy-500">
             <p><span class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-0.5 text-xs font-medium text-green-700"><span class="inline-block h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true"></span>{ui.footerValidated} · {YEAR}</span></p>
             <p>{ui.footerBrowser}</p>
-            <p>{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time></p>
+            <p>{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={PRICES_LOADED}>{displayDate(PRICES_LOADED, LANG_TAGS[lang])}</time></p>
             <p>&copy; {new Date().getFullYear()} {SITE_NAMES[lang]}. {ui.footerDisclaimer}</p>
             <Attribution lang={lang} class="max-w-3xl" />
             {(GA4_ID || CLARITY_ID) && CONSENT_MODE !== 'none' && <p><button type="button" data-consent-manage class="underline hover:text-navy-900">{consentStrings(lang).manage}</button></p>}

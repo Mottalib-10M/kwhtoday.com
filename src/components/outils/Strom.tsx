@@ -65,7 +65,7 @@ const LAND_DE: Record<Bundesland, string> = {
   MV: 'Mecklenburg-Vorpommern', NI: 'Niedersachsen', NW: 'Nordrhein-Westfalen', RP: 'Rheinland-Pfalz', SL: 'Saarland', SN: 'Sachsen',
   ST: 'Sachsen-Anhalt', SH: 'Schleswig-Holstein', TH: 'Thüringen',
 };
-const netzVon = (b: Bundesland) => P.de.netzentgelt2025_ct[b] as number;
+const netzVon = (b: Bundesland) => P.de.netzentgelt2026_ct[b] as number;
 
 export interface TarifStart { bundesland?: Bundesland; aufschlag?: number; zuschlag?: number; gemeinde?: Gemeinde }
 
@@ -86,7 +86,7 @@ function useTarif(zone: Zone, l: L, id: string, start: TarifStart, pln?: number)
             onChange={(v) => { setBl(v as Bundesland); setNetz(netzVon(v as Bundesland)); }}
             options={M.BUNDESLAENDER.map((b) => ({ value: b, label: b === 'DE' ? T(l, 'Bundesdurchschnitt', 'German average', 'Duits gemiddelde') : LAND_DE[b] }))} />
           <NumberField id={`${id}-netz`} label={T(l, 'Netzentgelt netto', 'Grid fee, net', 'Netkosten netto')} value={netz} onChange={setNetz} unit="ct" decimals={2} max={40}
-            help={T(l, 'Mittel 2025 laut Bundesnetzagentur, Ihr Netzbetreiber steht auf der Rechnung', '2025 average per the Federal Network Agency; yours is on your bill', 'Gemiddelde 2025 volgens de Bundesnetzagentur')} />
+            help={T(l, 'Mittel 2026 laut Bundesnetzagentur, Ihr Netzbetreiber steht auf der Rechnung', '2026 average per the Federal Network Agency; yours is on your bill', 'Gemiddelde 2026 volgens de Bundesnetzagentur')} />
           <NumberField id={`${id}-auf`} label={T(l, 'Aufschlag des Anbieters netto', 'Supplier markup, net', 'Opslag van de leverancier netto')} value={auf} onChange={setAuf} unit="ct" decimals={2} max={30}
             help={T(l, 'Aus Ihrem Vertrag (ohne Grundgebühr)', 'From your contract (excluding standing charge)', 'Uit uw contract (zonder vaste kosten)')} />
           <SelectField id={`${id}-gem`} label={T(l, 'Gemeinde (Konzessionsabgabe)', 'Municipality size (concession fee)', 'Gemeente (concessieheffing)')} value={gem} onChange={(v) => setGem(v as Gemeinde)}

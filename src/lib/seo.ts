@@ -1,4 +1,4 @@
-import { SITE_NAMES, SITE_URL, LAST_UPDATED, AUTHOR_NAME, CONTACT_EMAIL, CURRENCY, LANG_TAGS, AUTHOR_DESC, LEGAL, AUTHOR_SAME_AS, SITE_FOUNDED, KNOWS_ABOUT } from '../data/site-config';
+import { SITE_NAMES, SITE_URL, LAST_UPDATED, DATE_PUBLISHED, AUTHOR_NAME, CONTACT_EMAIL, CURRENCY, LANG_TAGS, AUTHOR_DESC, LEGAL, AUTHOR_SAME_AS, SITE_FOUNDED, KNOWS_ABOUT } from '../data/site-config';
 import { route, type Locale } from '../i18n/routes';
 
 export interface FAQItem { q: string; a: string }
@@ -53,14 +53,14 @@ export function websiteSchema(lang: Locale): string {
 }
 export function articleSchema(o: { title: string; description: string; path: string; lang: Locale }): string {
   return JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: o.title, description: o.description, url: `${SITE_URL}${o.path}`,
-    datePublished: LAST_UPDATED, dateModified: LAST_UPDATED, inLanguage: inLang(o.lang), image: `${SITE_URL}/og-${o.lang}.png`,
+    datePublished: DATE_PUBLISHED, dateModified: LAST_UPDATED, inLanguage: inLang(o.lang), image: `${SITE_URL}/og-${o.lang}.png`,
     author: authorNode(o.lang), publisher: publisherNode(o.lang), isAccessibleForFree: true,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${o.path}` } });
 }
 /** WebPage avec date de dernière revue et relecteur : signal E-E-A-T sur les guides. */
 export function webPageSchema(o: { name: string; description: string; path: string; lang: Locale }): string {
   return JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: o.name, description: o.description, url: `${SITE_URL}${o.path}`,
-    inLanguage: inLang(o.lang), datePublished: LAST_UPDATED, dateModified: LAST_UPDATED, lastReviewed: LAST_UPDATED,
+    inLanguage: inLang(o.lang), datePublished: DATE_PUBLISHED, dateModified: LAST_UPDATED, lastReviewed: LAST_UPDATED,
     reviewedBy: authorNode(o.lang), publisher: publisherNode(o.lang), isPartOf: { '@type': 'WebSite', name: name(o.lang), url: SITE_URL } });
 }
 export function contactPageSchema(o: { name: string; description: string; path: string; lang: Locale }): string {

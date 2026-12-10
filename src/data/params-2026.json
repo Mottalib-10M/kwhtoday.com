@@ -18,34 +18,34 @@
    "bis500000": 1.99,
    "ueber500000": 2.39
   },
-  "netzentgelt2025_ct": {
-   "_quelle": "BNetzA/BKartA Monitoringbericht 2025, Tabelle 25 (mengengewichteter Mittelwert Haushaltskunden 2.500–5.000 kWh, Stand 1. April 2025, inklusive Grundpreisanteil)",
-   "DE": 10.72,
-   "BW": 11.71,
-   "BY": 9.74,
-   "BE": 10.87,
-   "BB": 10.28,
-   "HB": 7.96,
-   "HH": 14.17,
-   "HE": 10.77,
-   "MV": 9.31,
-   "NI": 9.82,
-   "NW": 11.19,
-   "RP": 11.7,
-   "SL": 11.21,
-   "SN": 9.71,
-   "ST": 10.27,
-   "SH": 10.58,
-   "TH": 9.69
+  "netzentgelt2026_ct": {
+   "_quelle": "BNetzA/BKartA Monitoringbericht 2026: Bundesländer = Tabelle 25 (Nettonetzentgelte Haushaltskunden 2026, mengengewichteter Mittelwert); DE = Tabelle 38 (Nettonetzentgelt, Band III 2.500–5.000 kWh, Stand 1. April 2026), gelesen am 2026-12-10",
+   "DE": 9.45,
+   "BW": 9.95,
+   "BY": 7.95,
+   "BE": 8.42,
+   "BB": 7.9,
+   "HB": 7.33,
+   "HH": 11.76,
+   "HE": 9.45,
+   "MV": 7.29,
+   "NI": 8.71,
+   "NW": 9.86,
+   "RP": 10.03,
+   "SL": 9.93,
+   "SN": 8.7,
+   "ST": 9.44,
+   "SH": 9.12,
+   "TH": 8.54
   },
-  "haushaltspreise2025_ct": {
-   "_quelle": "Monitoringbericht 2025, Strompreise Haushaltskunden, Stichtag 1. April 2025, inkl. USt, 2.500–5.000 kWh; Modellpreise = Jahresmittel 2025",
-   "durchschnitt": 40.05,
-   "grundversorgung": 44.93,
-   "grundversorgerAusserhalb": 39.51,
-   "andererLieferant": 38.2,
-   "modellNeukunden": 36.9,
-   "modellDynamisch": 36.3
+  "haushaltspreise2026_ct": {
+   "_quelle": "Monitoringbericht 2026, Strompreise Haushaltskunden, Stichtag 1. April 2026, inkl. USt, 2.500–5.000 kWh (Tabelle 38, Abbildung 98); Modellpreise = Mittel des bisherigen Jahres 2026 (S. 31), gelesen am 2026-12-10",
+   "durchschnitt": 37.96,
+   "grundversorgung": 41.23,
+   "grundversorgerAusserhalb": 37.62,
+   "andererLieferant": 36.85,
+   "modellNeukunden": 34.7,
+   "modellDynamisch": 35.5
   },
   "einspeiseverguetung_ct": {
    "_quelle": "Bundesnetzagentur, EEG-Förderung und -Fördersätze: feste Einspeisevergütung für Solaranlagen auf Gebäuden (§ 48 Abs. 2, 2a EEG 2023), Inbetriebnahme 1. August bis 31. Dezember 2026, abgerufen 2026-10-26",
@@ -65,10 +65,11 @@
    "optInAufschlag": 0.6
   },
   "netzentgelt2026": {
-   "_quelle": "Bundesnetzagentur, Preise und Abschläge (Verbraucherportal), abgerufen 2026-10-26: Zuschuss 6,5 Mrd. Euro zu den Übertragungsnetzentgelten 2026; Haushaltsnetzentgelte bei den 15 größten Netzbetreibern im Schnitt knapp 2 ct/kWh niedriger",
+   "_quelle": "Bundesnetzagentur, Preise und Abschläge (Verbraucherportal), abgerufen 2026-10-26: Zuschuss 6,5 Mrd. Euro zu den Übertragungsnetzentgelten 2026; Haushaltsnetzentgelte bei den 15 größten Netzbetreibern im Schnitt knapp 2 ct/kWh niedriger; Bundesmittel am 1. April 2025: Monitoringbericht 2025 (10,72 ct/kWh)",
    "zuschuss_mrd_eur": 6.5,
    "senkung_ct": 2,
-   "netzbetreiber": 15
+   "netzbetreiber": 15,
+   "mittel2025_ct": 10.72
   },
   "p14a": {
    "_quelle": "Bundesnetzagentur, Steuerbare Verbrauchseinrichtungen: Reduzierung des Netzentgelts (Festlegung BK8-22/010-A), abgerufen 2026-10-26",
@@ -88,7 +89,7 @@
    "mastr_frist_monate": 1
   },
   "gas": {
-   "_quelle": "EnergieStG § 2 Abs. 3 Nr. 4 (5,50 EUR/MWh); BEHG § 10 (Korridor 55–65 EUR/t 2026; Korridor 2027 ebenfalls 55–65 EUR/t, Bundestag 15.10.2026, Bundesrat 20.11.2026, BR-Drs. 624/26, noch nicht verkündet), DEHSt Veräußerungsbericht 08/2026 (durchschnittlicher Zuschlagspreis 65 EUR); EBeV 2030 Anlage 2 Teil 4 Nr. 6 (0,0558 t CO2/GJ, 3,6 GJ/MWh × 0,903); Gasspeicherumlage seit 1.1.2026 abgeschafft (Bundesregierung); Monitoringbericht 2025 Tabelle 68/69 (Stichtag 1.4.2025); Eurostat NRG_PC_202, DE, Band D2, abgerufen 2026-10-27",
+   "_quelle": "EnergieStG § 2 Abs. 3 Nr. 4 (5,50 EUR/MWh); BEHG § 10 (Korridor 55–65 EUR/t 2026; Korridor 2027 ebenfalls 55–65 EUR/t, Gesetz vom 30. November 2026, BGBl. 2026 I Nr. 359), DEHSt Veräußerungsbericht 08/2026 (durchschnittlicher Zuschlagspreis 65 EUR); EBeV 2030 Anlage 2 Teil 4 Nr. 6 (0,0558 t CO2/GJ, 3,6 GJ/MWh × 0,903); Gasspeicherumlage seit 1.1.2026 abgeschafft (Bundesregierung); Monitoringbericht 2026 Tabelle 67/68 (Stichtag 1.4.2026); Eurostat NRG_PC_202, DE, Band D2, abgerufen 2026-10-27",
    "energiesteuer_ct": 0.55,
    "co2_eur_t": 65,
    "co2_min_eur_t": 55,
@@ -98,23 +99,23 @@
    "co2_t_mwh": 0.1814,
    "speicherumlage_bis2025_ct": 0.289,
    "speicherumlage_ab": "2026-01-01",
-   "monitoring2025_ct": {
-    "stichtag": "2025-04-01",
-    "netz": 2.26,
+   "monitoring2026_ct": {
+    "stichtag": "2026-04-01",
+    "netz": 2.51,
     "messung": 0.03,
-    "messstellenbetrieb": 0.06,
-    "konzession": 0.08,
-    "co2": 0.998,
+    "messstellenbetrieb": 0.07,
+    "konzession": 0.07,
+    "co2": 1.18,
     "energiesteuer": 0.55,
-    "ust": 1.93,
-    "beschaffung": 4.75,
-    "vertrieb": 1.47,
-    "gesamt": 12.13,
-    "vorjahr": 12.49,
-    "grundversorgung": 13.57,
-    "grundversorgerAusserhalb": 12.07,
-    "andererLieferant": 11.56,
-    "ersatzversorgung": 14.47
+    "ust": 1.94,
+    "beschaffung": 4.35,
+    "vertrieb": 1.46,
+    "gesamt": 12.16,
+    "vorjahr": 12.13,
+    "grundversorgung": 13.01,
+    "grundversorgerAusserhalb": 12.15,
+    "andererLieferant": 11.86,
+    "ersatzversorgung": 14.07
    },
    "eurostat_ct": {
     "_band": "D2, 20–199 GJ, Haushalte",
@@ -537,11 +538,11 @@
    }
   },
   "monitoring": {
-   "url": "https://data.bundesnetzagentur.de/Bundesnetzagentur/SharedDocs/Mediathek/Monitoringberichte/MonitoringberichtEnergie2025.pdf",
+   "url": "https://data.bundesnetzagentur.de/Bundesnetzagentur/SharedDocs/Mediathek/Monitoringberichte/MonitoringberichtEnergie2026.pdf",
    "label": {
-    "de": "Bundesnetzagentur und Bundeskartellamt: Monitoringbericht 2025, Tabelle 25",
-    "en": "Federal Network Agency and Federal Cartel Office: Monitoring Report 2025, table 25",
-    "nl": "Bundesnetzagentur en Bundeskartellamt: Monitoringbericht 2025, tabel 25"
+    "de": "Bundesnetzagentur und Bundeskartellamt: Monitoringbericht 2026, Tabellen 25 und 38",
+    "en": "Federal Network Agency and Federal Cartel Office: Monitoring Report 2026, tables 25 and 38",
+    "nl": "Bundesnetzagentur en Bundeskartellamt: Monitoringbericht 2026, tabellen 25 en 38"
    }
   },
   "rijksSaldering": {
@@ -707,9 +708,9 @@
   "behg": {
    "url": "https://www.gesetze-im-internet.de/behg/__10.html",
    "label": {
-    "de": "Brennstoffemissionshandelsgesetz § 10: Preiskorridor 2026",
-    "en": "Fuel Emissions Trading Act (BEHG), section 10: 2026 price corridor",
-    "nl": "Brennstoffemissionshandelsgesetz § 10: prijscorridor 2026"
+    "de": "Brennstoffemissionshandelsgesetz § 10: Preiskorridor 2026 und 2027",
+    "en": "Fuel Emissions Trading Act (BEHG), section 10: 2026 and 2027 price corridor",
+    "nl": "Brennstoffemissionshandelsgesetz § 10: prijscorridor 2026 en 2027"
    }
   },
   "dehst": {
@@ -737,11 +738,11 @@
    }
   },
   "monitoringGas": {
-   "url": "https://data.bundesnetzagentur.de/Bundesnetzagentur/SharedDocs/Mediathek/Monitoringberichte/MonitoringberichtEnergie2025.pdf",
+   "url": "https://data.bundesnetzagentur.de/Bundesnetzagentur/SharedDocs/Mediathek/Monitoringberichte/MonitoringberichtEnergie2026.pdf",
    "label": {
-    "de": "Bundesnetzagentur und Bundeskartellamt: Monitoringbericht 2025, Tabellen 68 und 69 (Gaspreise)",
-    "en": "Federal Network Agency and Federal Cartel Office: Monitoring Report 2025, tables 68 and 69 (gas prices)",
-    "nl": "Bundesnetzagentur en Bundeskartellamt: Monitoringbericht 2025, tabellen 68 en 69 (gasprijzen)"
+    "de": "Bundesnetzagentur und Bundeskartellamt: Monitoringbericht 2026, Tabellen 67 und 68 (Gaspreise)",
+    "en": "Federal Network Agency and Federal Cartel Office: Monitoring Report 2026, tables 67 and 68 (gas prices)",
+    "nl": "Bundesnetzagentur en Bundeskartellamt: Monitoringbericht 2026, tabellen 67 en 68 (gasprijzen)"
    }
   },
   "bnetzaGas": {

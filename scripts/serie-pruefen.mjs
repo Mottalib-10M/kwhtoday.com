@@ -19,6 +19,13 @@ export function trous(qh) {
   return out;
 }
 
+/**
+ * Trou qui couvre seulement des jours civils Berlin entiers (point d'avant à 23:45, point d'après à 00:00) :
+ * SMARD a laissé le 21 novembre 2026 vide pour DE-LU et NL. Sans décalage possible, tageAus/vollstaendig
+ * regroupent par jour civil ; le jour manquant est simplement absent.
+ */
+export const trouJoursEntiers = (t) => t.minutes > 15 && heureBerlin(Date.parse(t.avant)) === '23:45' && heureBerlin(Date.parse(t.apres)) === '00:00';
+
 /** Nombre de quarts d'heure par jour civil Berlin : { 'AAAA-MM-JJ': { n, debut, fin } }. */
 export function quartsParJour(qh) {
   const m = {};
@@ -31,7 +38,8 @@ export function quartsParJour(qh) {
 }
 
 /**
- * Rejette une série : valeurs invalides, hors limites SDAC, trou d'horodatage, ou jour complet
+ * Rejette une série : valeurs invalides, hors limites SDAC, trou d'horodatage (sauf jours civils entiers
+ * absents à la source, voir trouJoursEntiers), ou jour complet
  * (00:00 → 23:45) dont le nombre de quarts d'heure n'est pas 92, 96 ou 100.
  * Lève une erreur au premier défaut ; ne renvoie rien si la série est saine.
  */
@@ -43,7 +51,9 @@ export function pruefeSerie(zone, qh, { minJours = 7 } = {}) {
     // Limites harmonisées SDAC : -500 et +4000 EUR/MWh (2026). Au-delà, la donnée est suspecte.
     if (v < -500 || v > 4000) throw new Error(`${zone} : valeur hors limites SDAC ${v} à ${new Date(ts).toISOString()}`);
   }
-  const t = trous(qh);
+  const tous = trous(qh);
+  const t = tous.filter((x) => !trouJoursEntiers(x));
+  for (const x of tous.filter(trouJoursEntiers)) console.warn(`${zone} : jour(s) absent(s) à la source entre ${x.avant} et ${x.apres} (${x.minutes} min), accepté`);
   if (t.length) throw new Error(`${zone} : série à trous rejetée (${t.length}), premier écart de ${t[0].minutes} min entre ${t[0].avant} et ${t[0].apres}`);
   for (const [d, j] of Object.entries(quartsParJour(qh))) {
     if (j.debut === '00:00' && j.fin === '23:45' && ![92, 96, 100].includes(j.n)) throw new Error(`${zone} : ${d} a ${j.n} quarts d'heure (attendu 92, 96 ou 100)`);

@@ -10,7 +10,13 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-24';
+/** Date du dernier changement du texte, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
+/** Mise en ligne : datePublished. */
+export const DATE_PUBLISHED = '2026-10-24';
+import meta from './meta.json';
+/** Jour (Berlin) du dernier relevé SMARD : pied de page « Preise …, geladen am ». */
+export const PRICES_LOADED = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date(meta.retrieved));
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"de": "Herausgeber von Rechnern zum Börsenstrompreis je Viertelstunde in Deutschland, Österreich, den Niederlanden, Belgien und Polen", "nl": "Uitgever van rekenhulpen voor de day-aheadprijs per kwartier in Nederland, België, Duitsland, Oostenrijk en Polen", "en": "Publisher of calculators for the quarter-hourly day-ahead power price in Germany, the Netherlands, Belgium, Austria and Poland"};
 export const AUTHOR_DESC: Record<string, string> = {"de": "Radif Partners holt die Day-Ahead-Preise jeder Gebotszone mehrmals täglich bei SMARD, der Strommarktplattform der Bundesnetzagentur, ab und rechnet sie mit den im Gesetz nachgelesenen Abgaben in einen Endpreis je Viertelstunde um: Stromsteuer, Umlagen, Konzessionsabgabe und Umsatzsteuer. Netzentgelt und Aufschlag Ihres Anbieters tragen Sie selbst ein. Wir verkaufen keinen Stromtarif und vermitteln keine Verträge.", "nl": "Radif Partners haalt de day-aheadprijzen van elke biedzone meermaals per dag op bij SMARD, het marktplatform van de Duitse toezichthouder Bundesnetzagentur, en rekent ze om naar een eindprijs per kwartier met de energiebelasting en btw zoals ze in de wet staan. De inkoopvergoeding van je leverancier vul je zelf in. Wij verkopen geen energiecontract en bemiddelen niet.", "en": "Radif Partners fetches the day-ahead price of each bidding zone several times a day from SMARD, the market data platform of Germany's Federal Network Agency, and turns it into an all-in price per quarter hour using the taxes and levies as written in the law of each country. Your supplier's markup and grid fee are yours to enter. We sell no tariff and pass on no enquiries."};

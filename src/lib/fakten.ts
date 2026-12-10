@@ -59,7 +59,7 @@ export function monate(z: Zone) {
 }
 
 /** Endpreis brutto (ct/kWh) mit den Standardannahmen der Rechner : DE Bundesmittel Netz, Gemeinde bis 100 000, Aufschlag a. */
-export const endDe = (spot: number, aufschlag = 0) => preisFn('DE-LU', { aufschlag, netz: P.de.netzentgelt2025_ct.DE, gemeinde: 'bis100000' } as Eingaben)(spot);
+export const endDe = (spot: number, aufschlag = 0) => preisFn('DE-LU', { aufschlag, netz: P.de.netzentgelt2026_ct.DE, gemeinde: 'bis100000' } as Eingaben)(spot);
 export const endNl = (spot: number, aufschlag = 0) => preisFn('NL', { aufschlag } as Eingaben)(spot);
 
 /** Dynamisch gegen Festpreis auf den letzten 30 vollständigen Tagen (wie der Vergleichsrechner). */
@@ -76,7 +76,7 @@ function vergleichRoh(z: Zone, e: Eingaben, fest: number, kwhJahr: number, profi
   const r = dynamiqueContreFixe({ serie: serieAus(tage), kwhParJour: kwhJahr / 365, prixKwh: preisFn(z, e), fixeSousUniteKwh: fest, profil: PROFILE[profil] });
   return { ...r, jahr: r.jours ? (r.ecart * 365) / r.jours : 0, von: tage[0].d, bis: tage.at(-1)!.d };
 }
-export const eDe = (aufschlag = 0): Eingaben => ({ aufschlag, netz: P.de.netzentgelt2025_ct.DE, gemeinde: 'bis100000' });
+export const eDe = (aufschlag = 0): Eingaben => ({ aufschlag, netz: P.de.netzentgelt2026_ct.DE, gemeinde: 'bis100000' });
 export const eNl = (aufschlag = 0): Eingaben => ({ aufschlag });
 
 /** Der Tag `iso` (meist der Build-Tag), sonst der letzte veröffentlichte. */

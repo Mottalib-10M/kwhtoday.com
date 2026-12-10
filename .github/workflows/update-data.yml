@@ -1,7 +1,7 @@
 # Strompreise : SMARD (Bundesnetzagentur, CC BY 4.0) Day-Ahead je Viertelstunde für DE-LU, AT, NL, BE, PL,
-# EZB-Kurs EUR/PLN, CBS StatLine 85592NED. Nach Berliner Zeit um 14.30 und 15.30 Uhr (Day-Ahead-Auktion gegen 13 Uhr, verspätete Läufe werden
-# nicht verworfen), dann 17, 20, 23 Uhr :
-# GitHub-Cron läuft in UTC, deshalb je zwei Zeitpunkte (Sommer- und Winterzeit) und ein Filter auf die Berliner Stunde.
+# EZB-Kurs EUR/PLN, CBS StatLine 85592NED. Day-Ahead-Auktion gegen 13 Uhr Berliner Zeit.
+# Jeder ausgelöste Lauf lädt die Daten (kein Filter auf die Berliner Stunde mehr : GitHub startet Läufe oft
+# Stunden zu spät, der Filter übersprang sie, Panne vom 2026-12). Commit nur, wenn sich Daten geändert haben.
 name: Strompreise aktualisieren
 on:
   schedule:
@@ -17,26 +17,15 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - name: Berliner Stunde prüfen
-        id: zeit
-        run: |
-          h=$(TZ=Europe/Berlin date +%H)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$h" = "14" ] || [ "$h" = "15" ] || [ "$h" = "17" ] || [ "$h" = "20" ] || [ "$h" = "23" ]; then echo "los=1" >> "$GITHUB_OUTPUT"; else echo "los=0" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
-        if: steps.zeit.outputs.los == '1'
       - uses: actions/setup-node@v4
-        if: steps.zeit.outputs.los == '1'
         with: { node-version: '22', cache: 'npm' }
       - run: npm ci --legacy-peer-deps
-        if: steps.zeit.outputs.los == '1'
       - name: Daten laden
-        if: steps.zeit.outputs.los == '1'
         run: node scripts/update-data.mjs
       - name: Tests und Build
-        if: steps.zeit.outputs.los == '1'
         run: npx vitest run && npm run build
       - name: Commit, falls sich Daten geändert haben
-        if: steps.zeit.outputs.los == '1'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -28,7 +28,7 @@ const nlc = nlCbs();
 {tool === 'saldering' && <SalderingRekenhulp client:load lang={lang} methodHref={methodHref} id={id} prijsIncl={festVorgabe('NL')} kale={kaleNl()} />}
 {tool === 'speicher' && <SpeicherRechner client:load lang={lang} methodHref={methodHref} id={id} tage={letzteTage('NL', 30)} />}
 {tool === 'einspeisung' && <EinspeiseRechner client:load lang={lang} methodHref={methodHref} id={id} preisCt={preisDe30().preis} />}
-{tool === 'modul14a' && <Modul14aRechner client:load lang={lang} methodHref={methodHref} id={id} arbeitspreis={P.de.netzentgelt2025_ct.DE} />}
+{tool === 'modul14a' && <Modul14aRechner client:load lang={lang} methodHref={methodHref} id={id} arbeitspreis={P.de.netzentgelt2026_ct.DE} />}
 {tool === 'stromkosten' && <StromkostenRechner client:load lang={lang} methodHref={methodHref} id={id} {...preisDe30()} />}
 {tool === 'balkon' && <BalkonRechner client:load lang={lang} methodHref={methodHref} id={id} {...de30} />}
 {tool === 'pv' && <PvRechner client:load lang={lang} methodHref={methodHref} id={id} land={land} preisDe={de30.preis} prijsNl={nlc.stroomCt} kaleNl={kaleNl()} />}

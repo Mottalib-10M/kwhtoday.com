@@ -17,10 +17,10 @@ export function verlaufFuer(zonen: Zone[]) {
 export function cbsGas() {
   return CBS.maanden.slice(-13).map((m) => ({ maand: m.maand, levIncl: m.incl.gasVariabel as number, ebIncl: m.incl.gasEb as number, levExcl: m.excl.gasVariabel as number }));
 }
-/** Festpreis-Vorgabe des Vergleichs : DE Monitoringbericht (anderer Lieferant, 1.4.2025) ; NL CBS (variabel + EB, inkl. btw). */
+/** Festpreis-Vorgabe des Vergleichs : DE Monitoringbericht (anderer Lieferant, 1.4.2026) ; NL CBS (variabel + EB, inkl. btw). */
 export function festVorgabe(zone: Zone): number {
   if (zone === 'NL') { const m = CBS.maanden.at(-1)!; return Math.round(((m.incl.stroomVariabel as number) + (m.incl.stroomEb as number)) * 10000) / 100; }
-  return P.de.haushaltspreise2025_ct.andererLieferant;
+  return P.de.haushaltspreise2026_ct.andererLieferant;
 }
 export const stand = (zone: Zone) => markt(zone).abgerufen;
 export const PLN = EUR_PLN.latest.value;
@@ -31,7 +31,7 @@ export function preisDe30() {
   const tage = markt('DE-LU').tage.slice(-30);
   const alle = tage.flatMap((t) => t.v);
   const spot = alle.reduce((s, v) => s + v, 0) / alle.length;
-  const preis = Math.round(preisFn('DE-LU', { aufschlag: 0, netz: P.de.netzentgelt2025_ct.DE, gemeinde: 'bis100000' })(spot) * 100) / 100;
+  const preis = Math.round(preisFn('DE-LU', { aufschlag: 0, netz: P.de.netzentgelt2026_ct.DE, gemeinde: 'bis100000' })(spot) * 100) / 100;
   return { preisCt: preis, preis, von: tage[0].d, bis: tage.at(-1)!.d };
 }
 /** NL : gemiddelden van de laatste CBS-maand, incl. btw : stroom ct/kWh (variabel + EB), gas €/m³ (variabel + EB), vaste kosten per jaar. */
