@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-12-14T05:31:04.369Z",
+ "retrieved": "2026-12-15T10:16:30.506Z",
  "source": "Bundesnetzagentur | SMARD.de",
  "sourceUrl": "https://www.smard.de/home/marktdaten",
  "licence": "CC BY 4.0",
@@ -8,32 +8,32 @@
  "unit": "EUR/MWh",
  "zones": {
   "DE-LU": {
-   "last": "2026-12-14T22:45:00.000Z",
-   "lastDay": "2026-12-14",
+   "last": "2026-12-15T22:45:00.000Z",
+   "lastDay": "2026-12-15",
    "points": 3937,
    "filter": 4169
   },
   "AT": {
-   "last": "2026-12-14T22:45:00.000Z",
-   "lastDay": "2026-12-14",
+   "last": "2026-12-15T22:45:00.000Z",
+   "lastDay": "2026-12-15",
    "points": 4033,
    "filter": 4170
   },
   "NL": {
-   "last": "2026-12-14T22:45:00.000Z",
-   "lastDay": "2026-12-14",
+   "last": "2026-12-15T22:45:00.000Z",
+   "lastDay": "2026-12-15",
    "points": 3937,
    "filter": 256
   },
   "BE": {
-   "last": "2026-12-14T22:45:00.000Z",
-   "lastDay": "2026-12-14",
+   "last": "2026-12-15T22:45:00.000Z",
+   "lastDay": "2026-12-15",
    "points": 4033,
    "filter": 4996
   },
   "PL": {
-   "last": "2026-12-14T22:45:00.000Z",
-   "lastDay": "2026-12-14",
+   "last": "2026-12-15T22:45:00.000Z",
+   "lastDay": "2026-12-15",
    "points": 4033,
    "filter": 257
   }
