@@ -250,7 +250,7 @@
    ]
   },
   "eb2027_ct": {
-   "_quelle": "Fiscale sleuteltabel 2027 incl. correctie tarieven energiebelasting (Belastingplan 2027, september 2026), afgerond in cent; Tweede Kamer aangenomen 12-11-2026 zonder amendement op de energiebelasting (amendement 46 verworpen), Eerste Kamer in december 2026",
+   "_quelle": "Fiscale sleuteltabel 2027 incl. correctie tarieven energiebelasting (Belastingplan 2027, september 2026), afgerond in cent; Tweede Kamer aangenomen 12-11-2026 zonder amendement op de energiebelasting (amendement 46 verworpen), Eerste Kamer aangenomen 15-12-2026, Stb. 2026, 484 (gelezen 24-12-2026); tarieventabel Belastingdienst toont op 24-12-2026 nog geen 2027",
    "stroom1": 8.8,
    "stroom2": 6.78,
    "stroom3": 3.78,
@@ -855,6 +855,14 @@
     "de": "Tweede Kamer: Abstimmungsübersicht vom 12. November 2026, Belastingplan 2027 (37.022) angenommen",
     "en": "Dutch House of Representatives: voting overview of 12 November 2026, Tax Plan 2027 (37 022) adopted",
     "nl": "Tweede Kamer: stemmingsoverzicht 12 november 2026, Belastingplan 2027 (37.022) aangenomen"
+   }
+  },
+  "ekBp2027": {
+   "url": "https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027",
+   "label": {
+    "de": "Eerste Kamer: Belastingplan 2027 (37.022), angenommen am 15. Dezember 2026, Staatsblad 2026, 484",
+    "en": "Dutch Senate: Tax Plan 2027 (37 022), adopted on 15 December 2026, Staatsblad 2026, 484",
+    "nl": "Eerste Kamer: Belastingplan 2027 (37.022), aangenomen op 15 december 2026, Staatsblad 2026, 484"
    }
   },
   "sleutel2027": {
