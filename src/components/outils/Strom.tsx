@@ -134,9 +134,11 @@ function Quelle({ l, stand, bis }: { l: L; stand: string; bis?: string }) {
 }
 
 /* ------------------------------------------------------------------ Kurve */
+/** Die Zeichnung schrumpft mit dem Bildschirm (960 Einheiten auf rund 330 px): Schrift dort größer, damit sie lesbar bleibt. */
+const SVG_TEXT = 'fill-navy-600 text-[30px] sm:text-[20px] lg:text-[13px]';
 function Kurve({ tag, preise, l, z, jetzt, fenster }: { tag: Tag; preise: number[]; l: L; z: Zone; jetzt?: number; fenster?: [number, number] | null }) {
   const n = preise.length;
-  const W = 960, H = 200, pad = 22;
+  const W = 960, H = 200, pad = 28;
   const max = Math.max(...preise, 1), min = Math.min(...preise, 0);
   const y = (v: number) => pad + ((max - v) / (max - min || 1)) * (H - 2 * pad);
   const bw = W / n;
@@ -144,17 +146,17 @@ function Kurve({ tag, preise, l, z, jetzt, fenster }: { tag: Tag; preise: number
   const ticks = Array.from({ length: n }, (_, i) => i).filter((i) => uhr(tag.t0 + i * M.QUART_MS).endsWith(':00') && Number(uhr(tag.t0 + i * M.QUART_MS).slice(0, 2)) % 3 === 0);
   return (
     <figure className="mt-5">
-      <svg viewBox={`0 0 ${W} ${H + 18}`} className="h-auto w-full" role="img" aria-label={T(l, `Endpreis je Viertelstunde am ${datum(tag.d, l)}`, `All-in price per quarter hour on ${datum(tag.d, l)}`, `Eindprijs per kwartier op ${datum(tag.d, l)}`)}>
+      <svg viewBox={`0 0 ${W} ${H + 28}`} className="h-auto w-full" role="img" aria-label={T(l, `Endpreis je Viertelstunde am ${datum(tag.d, l)}`, `All-in price per quarter hour on ${datum(tag.d, l)}`, `Eindprijs per kwartier op ${datum(tag.d, l)}`)}>
         {preise.map((v, i) => {
           const inF = fenster && i >= fenster[0] && i < fenster[1];
           const now = jetzt === i;
-          const cls = now ? 'fill-navy-900' : v < 0 ? 'fill-emerald-700' : inF ? 'fill-emerald-600' : 'fill-accent-500';
+          const cls = now ? 'fill-navy-900' : v < 0 ? 'fill-emerald-700' : inF ? 'fill-emerald-600' : 'fill-accent-300';
           const top = Math.min(y(v), y0), h = Math.max(1, Math.abs(y(v) - y0));
           return <rect key={i} x={i * bw + 0.5} y={top} width={Math.max(1, bw - 1)} height={h} className={cls} />;
         })}
         <line x1="0" x2={W} y1={y0} y2={y0} className="stroke-navy-400" strokeWidth="1" />
-        {ticks.map((i) => <text key={i} x={i * bw} y={H + 14} className="fill-navy-600" fontSize="13">{uhr(tag.t0 + i * M.QUART_MS)}</text>)}
-        <text x="4" y="14" className="fill-navy-600" fontSize="13">{preisText(max, l, z)}</text>
+        {ticks.map((i) => <text key={i} x={i * bw} y={H + 24} className={SVG_TEXT}>{uhr(tag.t0 + i * M.QUART_MS)}</text>)}
+        <text x="4" y="23" className={SVG_TEXT}>{preisText(max, l, z)}</text>
       </svg>
       <figcaption className="mt-1 text-xs text-navy-600">{T(l, 'Jeder Balken = eine Viertelstunde, Endpreis mit Ihren Angaben', 'Each bar = one quarter hour, all-in price with your inputs', 'Elke staaf = één kwartier, eindprijs met jouw gegevens')}{fenster ? T(l, ' · grün: günstigstes Fenster', ' · green: cheapest window', ' · groen: goedkoopste venster') : ''}{jetzt != null && jetzt >= 0 ? T(l, ' · dunkel: jetzt', ' · dark: now', ' · donker: nu') : ''}</figcaption>
     </figure>
@@ -505,10 +507,10 @@ export function VerlaufRechner(p: Omit<Basis, 'tage'> & { verlauf: Partial<Recor
   const bw = W / Math.max(werte.length, 1);
   return <Shell id={id} form={form} result={result} after={<>
     <figure className="mt-5">
-      <svg viewBox={`0 0 ${W} ${H + 18}`} className="h-auto w-full" role="img" aria-label={T(l, 'Verlauf', 'History', 'Verloop')}>
+      <svg viewBox={`0 0 ${W} ${H + 28}`} className="h-auto w-full" role="img" aria-label={T(l, 'Verlauf', 'History', 'Verloop')}>
         {werte.map((x, i) => <rect key={i} x={i * bw + 1} y={Math.min(y(x), y(0))} width={Math.max(1, bw - 2)} height={Math.max(1, Math.abs(y(x) - y(0)))} className={ansicht === 'negativ' ? 'fill-emerald-700' : x < 0 ? 'fill-emerald-700' : 'fill-accent-500'} />)}
         <line x1="0" x2={W} y1={y(0)} y2={y(0)} className="stroke-navy-400" strokeWidth="1" />
-        {reihe.map(([d], i) => (i % Math.ceil(reihe.length / 6) === 0 ? <text key={d} x={i * bw} y={H + 14} className="fill-navy-600" fontSize="13">{lbl(d)}</text> : null))}
+        {reihe.map(([d], i) => (i % Math.ceil(reihe.length / 6) === 0 ? <text key={d} x={i * bw + 140 > W ? (i + 1) * bw : i * bw} textAnchor={i * bw + 140 > W ? 'end' : 'start'} y={H + 24} className={SVG_TEXT}>{lbl(d)}</text> : null))}
       </svg>
       <figcaption className="mt-1 text-xs text-navy-600">{ansicht === 'negativ' ? T(l, 'Anzahl der Viertelstunden mit negativem Börsenpreis je Tag', 'Number of quarter hours with a negative exchange price per day', 'Aantal kwartieren met negatieve beursprijs per dag') : T(l, 'Börsenpreis ohne Steuern und Netz', 'Exchange price without taxes or grid fees', 'Beursprijs zonder belastingen en netkosten')}</figcaption>
     </figure>

@@ -41,9 +41,9 @@ export default defineGuide({
       const { z } = D(h);
       const rows = (Object.keys(z) as Zone[]).map((k) => [NAME[k][0], k === 'PL' ? 'in Złoty: siehe Polen' : h.spot(z[k].l.mittel, 2), k === 'PL' ? '' : h.spot(z[k].v.mittel, 2), `${z[k].l.billigH} Uhr`, h.num(z[k].l.negativ)]);
       const l = z['DE-LU'].l;
-      return `<h2>Der nächste Tag in fünf Preiszonen</h2>
+      return `<h2>Der nächste Tag in vier Preiszonen mit Euro</h2>
 ${h.table(['Preiszone', `Mittel ${h.date(l.d)}`, `Mittel ${h.date(z['DE-LU'].v.d)}`, 'Günstigste Stunde', 'Negative Viertelstunden'], rows.filter((r) => r[0] !== 'Polen'), 'Day-Ahead-Börsenpreis ohne Steuern und Netz, Quelle SMARD', ['l', 'r', 'r', 'r', 'r'])}
-<p>Alle Zonen werden in derselben Auktion gemeinsam berechnet. Unterschiede entstehen, wenn die Leitungen zwischen den Ländern ausgelastet sind: dann kann der Strom in einer windreichen Zone billig und eine Grenze weiter teuer sein. Die Werte stammen von ${h.src('smard')}.</p>
+<p>Alle Zonen werden in derselben Auktion gemeinsam berechnet. Polen handelt in Złoty und hat eine eigene Seite, ${h.a('polen', 'Strompreis in Polen')}. Unterschiede entstehen, wenn die Leitungen zwischen den Ländern ausgelastet sind: dann kann der Strom in einer windreichen Zone billig und eine Grenze weiter teuer sein. Die Werte stammen von ${h.src('smard')}.</p>
 <h2>Wie Sie den Tag lesen</h2>
 <p>Die Kurve im Rechner zeigt den Endpreis jeder Viertelstunde mit Ihren Angaben. Tragen Sie unter „Aufschlag“ den Betrag ein, den Ihr Anbieter auf den Börsenpreis legt, und wählen Sie Ihr Bundesland für das Netzentgelt; die Vorgabe ist das Mittel aus dem ${h.src('monitoring')}. Stromsteuer (${h.src('stromstg', '§ 3 StromStG')}) und Umsatzsteuer (${h.src('ustg', '§ 12 UStG')}) rechnet der Rechner selbst. Für ein Gerät mit fester Laufzeit sucht ${h.a('fenster', 'günstigste Stunde')} den besten Startzeitpunkt über heute und morgen, für das Auto ${h.a('laden', 'E-Auto laden')}.</p>
 <h2>Wenn „Morgen“ noch heute zeigt</h2>
