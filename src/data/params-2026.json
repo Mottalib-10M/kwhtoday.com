@@ -569,6 +569,14 @@
     "nl": "Bundesnetzagentur: EEG-steun en vergoedingen"
    }
   },
+  "bgblEeg2027": {
+   "url": "https://www.recht.bund.de/bgbl/1/2026/426/VO.html",
+   "label": {
+    "de": "Bundesgesetzblatt 2026 I Nr. 426: EEG 2027, Gesetz vom 21. Dezember 2026",
+    "en": "Federal Law Gazette 2026 I no. 426: EEG 2027, law of 21 December 2026",
+    "nl": "Bundesgesetzblatt 2026 I nr. 426: EEG 2027, wet van 21 december 2026"
+   }
+  },
   "eeg51": {
    "url": "https://www.gesetze-im-internet.de/eeg_2014/__51.html",
    "label": {

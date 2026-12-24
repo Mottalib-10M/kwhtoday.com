@@ -21,7 +21,7 @@ export default defineGuide({
   tool: 'einspeisung',
   zone: 'DE-LU',
   related: ['negativ', 'zusammensetzung', 'netzentgelte', 'laden', 'photovoltaik', 'balkonkraftwerk'],
-  sources: ['bnetzaEeg', 'eeg51', 'eeg51a', 'eeg9', 'eeg100', 'bmwkSpitzen', 'smard'],
+  sources: ['bnetzaEeg', 'bgblEeg2027', 'eeg51', 'eeg51a', 'eeg9', 'eeg100', 'bmwkSpitzen', 'smard'],
   de: {
     slug: 'einspeiseverguetung-2026',
     nav: 'Einspeisevergütung 2026',
@@ -37,7 +37,7 @@ export default defineGuide({
     faqs: () => [
       { q: 'Lohnt sich Volleinspeisung oder Teileinspeisung mehr?', a: 'Das hängt vom Eigenverbrauch ab. Selbst verbrauchter Strom spart den vollen Arbeitspreis von meist über 30 Cent, während die Volleinspeisung nur den höheren Vergütungssatz bringt. Wer tagsüber zu Hause ist, eine Wärmepumpe oder ein E-Auto hat, fährt mit Teileinspeisung fast immer besser. Volleinspeisung passt eher zu großen Dächern mit wenig Verbrauch im Gebäude. Der Rechner zeigt beide Varianten mit Ihren Werten.' },
       { q: 'Ab wann zählt der Satz für meine Anlage?', a: 'Maßgeblich ist das Datum der Inbetriebnahme, nicht der Kauf oder die Anmeldung. Ab diesem Tag gilt der Satz 20 Jahre lang, bis zum 31. Dezember des zwanzigsten Zahlungsjahres. Die Sätze für neue Anlagen sinken alle sechs Monate leicht. Die Anlage muss im Marktstammdatenregister der Bundesnetzagentur eingetragen sein, sonst verlangt § 52 EEG eine Zahlung je Kilowatt und Monat.' },
-      { q: 'Muss ich meine neue Anlage auf 60 Prozent drosseln?', a: 'Neue Anlagen mit Einspeisevergütung zwischen 2 und 100 kW dürfen nach § 9 EEG am Netzanschluss höchstens 60 Prozent ihrer Leistung einspeisen, bis ein intelligentes Messsystem mit Steuerungseinrichtung eingebaut und getestet ist. Mit einem Speicher oder hohem Eigenverbrauch zur Mittagszeit geht dabei wenig verloren. Steckersolargeräte bis 2 kW sind ausgenommen, ebenso Anlagen, die schon vorher liefen.' },
+      { q: 'Muss ich meine neue Anlage auf 60 Prozent drosseln?', a: 'Anlagen mit Einspeisevergütung zwischen 2 und 100 kW, die bis Ende 2026 in Betrieb gehen, dürfen nach § 9 EEG am Netzanschluss höchstens 60 Prozent ihrer Leistung einspeisen, bis ein intelligentes Messsystem mit Steuerungseinrichtung eingebaut und getestet ist. Für Dachanlagen ab 2027 liegt die Grenze bei 50 Prozent, von 20 bis 100 kW dauerhaft. Steckersolargeräte bis 2 kW sind ausgenommen, ebenso Anlagen, die schon vorher liefen.' },
     ],
     body: (h) => {
       const { v, groessen, w } = D(h);
@@ -50,7 +50,8 @@ export default defineGuide({
       const misch = groessen.map((g) => [`${h.num(g.k)} kWp`, h.ct(g.teil, 2), h.ct(g.voll, 2)]);
       return `<h2>Die Sätze der Einspeisevergütung laut Bundesnetzagentur</h2>
 ${h.table(['Leistungsstufe', 'Teileinspeisung', 'Volleinspeisung'], satz, `Feste Einspeisevergütung für Inbetriebnahme ${h.date(v.ab)} bis ${h.date(v.bis)}, Gebäude und Lärmschutzwände (§ 48 Abs. 2 und 2a EEG 2023)`, ['l', 'r', 'r'])}
-<p>Die Werte stammen von der ${h.src('bnetzaEeg')}. Sie enthalten nicht die im Solarpaket I vorgesehene Erhöhung um 1,5 ct für Anlagen ab 40 kW, weil die Europäische Kommission sie nach Angabe der Bundesnetzagentur beihilferechtlich nicht genehmigt hat. Das EEG 2023 gilt bis zum ${h.date(v.bis)}; eine Nachfolgeregelung ist laut Bundesnetzagentur in der parlamentarischen Beratung. Für Anlagen, die ab 2027 ans Netz gehen, können also andere Regeln gelten.</p>
+<p>Die Werte stammen von der ${h.src('bnetzaEeg')}. Sie enthalten nicht die im Solarpaket I vorgesehene Erhöhung um 1,5 ct für Anlagen ab 40 kW, weil die Europäische Kommission sie nach Angabe der Bundesnetzagentur beihilferechtlich nicht genehmigt hat. </p>
+<p>Diese Sätze gelten für Anlagen, die bis zum ${h.date(v.bis)} in Betrieb gehen; sie behalten sie 20 Jahre. Für Anlagen ab dem 1. Januar 2027 gilt das EEG 2027 (${h.src('bgblEeg2027', 'BGBl. 2026 I Nr. 426')}, verkündet am 23. Dezember 2026): Dachanlagen unter 20 kW bekommen 20 Jahre lang 7 ct je kWh, wenn sie bis Ende Juli 2027 ans Netz gehen, danach sinkt der anzulegende Wert von 8 ct halbjährlich um 1 %. Ab 20 kW gibt es keinen festen Satz mehr, sondern den Marktwert oder die Direktvermarktung. Gezahlt werden darf für neue Anlagen erst, wenn die EU-Kommission die Förderung genehmigt hat (§ 104 EEG 2027); am 24. Dezember 2026 war uns keine Genehmigung bekannt. Der Rechner oben rechnet deshalb nur mit Inbetriebnahmen bis Ende 2026.</p>
 <h2>Der Mischsatz einer Anlage</h2>
 ${h.table(['Anlage', 'Teileinspeisung', 'Volleinspeisung'], misch, 'Anteilig: die ersten 10 kW zum ersten Satz, die nächsten 30 kW zum zweiten, der Rest zum dritten', ['l', 'r', 'r'])}
 <p>Eine Anlage mit 15 kWp erhält also nicht den Satz der Stufe bis 40 kW für alles, sondern zwei Drittel ihres Stroms zum Satz bis 10 kW und ein Drittel zum niedrigeren Satz. Der Rechner oben macht dieselbe Rechnung für jede Größe.</p>
@@ -75,7 +76,7 @@ ${h.table(['Anlage', 'Teileinspeisung', 'Volleinspeisung'], misch, 'Anteilig: di
     faqs: () => [
       { q: 'Is full export or partial export better in Germany?', a: 'It depends on your own use. Power you use yourself saves the full energy price, usually over 30 cents, while full export only brings the higher feed-in rate. Households at home during the day, or with a heat pump or an electric car, almost always do better with partial export. Full export suits large roofs on buildings with little consumption. The calculator shows both with your figures.' },
       { q: 'Which date fixes the rate for my system?', a: 'The commissioning date, not the purchase or the registration. From that day the rate applies for 20 years, until 31 December of the twentieth year of payment. Rates for new systems fall slightly every six months. The system must be entered in the Federal Network Agency’s market master data register, otherwise section 52 EEG imposes a payment per kilowatt and month.' },
-      { q: 'Must a new German system be capped at 60 percent?', a: 'New systems on the feed-in tariff between 2 and 100 kW may export at most 60 percent of their capacity at the grid connection under section 9 of the EEG, until a smart meter with a control unit is installed and tested. With a battery or high own use at midday, little is lost. Plug-in solar devices up to 2 kW are exempt, as are systems that were already running.' },
+      { q: 'Must a new German system be capped at 60 percent?', a: 'Systems on the feed-in tariff between 2 and 100 kW commissioned by the end of 2026 may export at most 60 percent of their capacity at the grid connection under section 9 of the EEG, until a smart meter with a control unit is installed and tested. For rooftop systems from 2027 the cap is 50 percent, permanently from 20 to 100 kW. Plug-in solar devices up to 2 kW are exempt, as are systems that were already running.' },
     ],
     body: (h) => {
       const { v, groessen, w } = D(h);
@@ -88,7 +89,8 @@ ${h.table(['Anlage', 'Teileinspeisung', 'Volleinspeisung'], misch, 'Anteilig: di
       const misch = groessen.map((g) => [`${h.num(g.k)} kWp`, h.ct(g.teil, 2), h.ct(g.voll, 2)]);
       return `<h2>German feed-in tariff rates from the Federal Network Agency</h2>
 ${h.table(['Size band', 'Partial export', 'Full export'], satz, `Fixed feed-in tariff for commissioning ${h.date(v.ab)} to ${h.date(v.bis)}, buildings and noise barriers (EEG 2023 s. 48(2) and (2a))`, ['l', 'r', 'r'])}
-<p>The values come from the ${h.src('bnetzaEeg')}. They exclude the 1.5 ct increase for systems from 40 kW planned in Solar Package I, because according to the agency the European Commission has not approved it under state aid rules. The EEG 2023 applies until ${h.date(v.bis)}; the agency says a successor is under parliamentary debate, so systems connected from 2027 may face different rules.</p>
+<p>The values come from the ${h.src('bnetzaEeg')}. They exclude the 1.5 ct increase for systems from 40 kW planned in Solar Package I, because according to the agency the European Commission has not approved it under state aid rules. </p>
+<p>These rates apply to systems commissioned by ${h.date(v.bis)}, which keep them for 20 years. Systems from 1 January 2027 fall under the EEG 2027 (${h.src('bgblEeg2027', 'BGBl. 2026 I Nr. 426')}, promulgated on 23 December 2026): rooftop systems below 20 kW get 7 ct per kWh for 20 years if connected by the end of July 2027; after that the 8 ct reference value falls by 1% every six months. From 20 kW there is no fixed rate, only the market value or direct marketing. Payments to new systems may only start once the European Commission has approved the support (section 104 EEG 2027); we knew of no approval on 24 December 2026. The calculator above therefore only covers commissioning up to the end of 2026.</p>
 <h2>The blended rate of a system</h2>
 ${h.table(['System', 'Partial export', 'Full export'], misch, 'Proportional: the first 10 kW at the first rate, the next 30 kW at the second, the rest at the third', ['l', 'r', 'r'])}
 <p>A 15 kWp system therefore does not get the up-to-40 kW rate for everything: two thirds of its power earn the up-to-10 kW rate and one third the lower one. The calculator above does the same sum for any size.</p>
