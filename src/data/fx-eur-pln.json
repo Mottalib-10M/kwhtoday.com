@@ -4,14 +4,10 @@
  "terms": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html",
  "unit": "PLN per EUR",
  "latest": {
-  "date": "2026-12-29",
-  "value": 4.435
+  "date": "2026-12-30",
+  "value": 4.4395
  },
  "series": [
-  [
-   "2026-11-17",
-   4.4038
-  ],
   [
    "2026-11-18",
    4.4118
@@ -127,6 +123,10 @@
   [
    "2026-12-29",
    4.435
+  ],
+  [
+   "2026-12-30",
+   4.4395
   ]
  ]
 }
