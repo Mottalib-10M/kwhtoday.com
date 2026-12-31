@@ -34,7 +34,7 @@ export default defineGuide({
   tool: 'wpkosten',
   zone: { de: 'DE-LU', en: 'DE-LU', nl: 'NL' },
   related: ['waermepumpe', 'paragraph14a', 'gaspreis', 'gas', 'energiebelasting'],
-  sources: ['kfw458', 'kfwPresse', 'gmg', 'eurostatGas', 'smard', 'smardLizenz', 'rvoIsde', 'rvoIsde2026', 'rvoIsde2027', 'rijksNormering', 'cbs', 'mcVerbruik', 'sleutel2027'],
+  sources: ['kfw458', 'kfwPresse', 'gmg', 'eurostatGas', 'smard', 'smardLizenz', 'rvoIsde', 'rvoIsde2026', 'rvoIsde2027', 'rijksNormering', 'cbs', 'mcVerbruik', 'stcrtEb2027'],
   de: {
     slug: 'waermepumpe-kosten',
     nav: 'Wärmepumpe Kosten',
@@ -96,9 +96,9 @@ ${h.table(['Fördersatz', 'Zuschuss', 'Eigenanteil', 'Jahre'], r2, `Angebot 30.0
 ${h.table(['Warmtepomp', 'Stookkosten per jaar', 'Besparing', 'ISDE', 'Prijs (aanname)', 'Jaar'], rows, `Gasverbruik ${h.num(h.P.nl.milieucentraal.gas_m3)} m³ (Milieu Centraal), seizoensrendement 3,5, CBS-prijzen ${h.monat(n.maand)}. All-electric bespaart ook de vaste netbeheerkosten voor gas van ${h.eur(n.gasVast)}; zonder nieuwe radiatoren of isolatie`, ['l', 'r', 'r', 'r', 'r', 'r'])}
 <p>De prijzen van stroom en gas zijn de CBS-gemiddelden voor een variabel contract, met energiebelasting en btw, uit ${h.src('cbs')}. Een all-electric warmtepomp heeft vaak een goed geïsoleerd huis en lage-temperatuurverwarming nodig; die kosten zitten niet in de tabel. Het gemiddelde gasverbruik komt van ${h.src('mcVerbruik', 'Milieu Centraal')}.</p>
 <h2>ISDE 2026 en 2027</h2>
-<p>Volgens ${h.src('rvoIsde2026', 'RVO')} is het startbedrag voor een lucht-waterwarmtepomp in 2026 ${h.eur(i.start_eur)}, tegen ${h.eur(i.start_2025_eur)} in 2025, plus ${h.eur(i.per_kw_eur)} per kW en ${h.eur(i.label_bonus_eur)} bij label A+++. Voor 2027 staat op de ${h.src('rvoIsde2027', 'pagina over 2027')} een verlaging naar ${h.eur(i.per_kw_2027_eur)} per kW, nog niet definitief. De voorwaarden, zoals de apparatenlijst en de termijn van 24 maanden, staan bij ${h.src('rvoIsde', 'RVO')}. De verplichte hybride warmtepomp vanaf 2026 is ${h.src('rijksNormering', 'van tafel')}.</p>
+<p>Volgens ${h.src('rvoIsde2026', 'RVO')} is het startbedrag voor een lucht-waterwarmtepomp in 2026 ${h.eur(i.start_eur)}, tegen ${h.eur(i.start_2025_eur)} in 2025, plus ${h.eur(i.per_kw_eur)} per kW en ${h.eur(i.label_bonus_eur)} bij label A+++. Voor 2027 staat op de ${h.src('rvoIsde2027', 'pagina over 2027')} een verlaging naar ${h.eur(i.per_kw_2027_eur)} per kW voor lucht-water-warmtepompen; die staat in de ${h.src('stcrtIsde2027', 'Staatscourant 2026, 40906')} en geldt vanaf 1 januari 2027. De voorwaarden, zoals de apparatenlijst en de termijn van 24 maanden, staan bij ${h.src('rvoIsde', 'RVO')}. De verplichte hybride warmtepomp vanaf 2026 is ${h.src('rijksNormering', 'van tafel')}.</p>
 <h2>Belasting en stroomprijs</h2>
-<p>De energiebelasting op gas is per kWh warmte veel hoger dan die op stroom. Het voorstel voor 2027 in het ${h.src('sleutel2027', 'Belastingplan 2027')} verhoogt het tarief op gas en verlaagt dat op stroom; de bedragen staan op ${h.a('energiebelasting', 'energiebelasting 2026')}. Wat gas per kuub kost, zie je op ${h.a('gas', 'gasprijs vandaag')}.</p>`;
+<p>De energiebelasting op gas is per kWh warmte veel hoger dan die op stroom. Op 1 januari 2027 gaat het tarief op gas omhoog en dat op stroom omlaag (${h.src('stcrtEb2027', 'Staatscourant')}); de bedragen staan op ${h.a('energiebelasting', 'energiebelasting 2026')}. Wat gas per kuub kost, zie je op ${h.a('gas', 'gasprijs vandaag')}.</p>`;
     },
   },
   en: {

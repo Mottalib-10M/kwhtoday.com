@@ -110,7 +110,7 @@ export function energiebelasting(o: { kwh: number; m3: number; vermindering: boo
   const e = P.nl.eb2026;
   const stroom = schijven(o.kwh, e.stroom);
   const gas = schijven(o.m3, e.gas);
-  const verm = o.vermindering ? P.nl.vermindering_eur : 0;
+  const verm = o.vermindering ? e.vermindering_eur : 0;
   const excl = stroom.som + gas.som - verm;
   const btw = 1 + P.nl.btw;
   return { stroom, gas, vermindering: verm, excl, incl: excl * btw, maand: (excl * btw) / 12, stroomIncl: stroom.som * btw, gasIncl: gas.som * btw, verminderingIncl: verm * btw };

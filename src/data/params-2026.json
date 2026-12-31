@@ -201,6 +201,7 @@
  },
  "nl": {
   "btw": 0.21,
+  "eb_jaar": 2026,
   "eb_stroom_eur_kwh": 0.09161,
   "eb_gas_eur_m3": 0.60066,
   "vermindering_eur": 519.8,
@@ -212,6 +213,7 @@
   },
   "eb2026": {
    "_quelle": "Belastingdienst, Aangifte energiebelasting 2026 (ML 040 2Z63FOL), tarieven excl. btw; Wbm art. 59 en 63",
+   "vermindering_eur": 519.8,
    "stroom": [
     {
      "tot": 10000,
@@ -250,11 +252,11 @@
    ]
   },
   "eb2027_ct": {
-   "_quelle": "Fiscale sleuteltabel 2027 incl. correctie tarieven energiebelasting (Belastingplan 2027, september 2026), afgerond in cent; Tweede Kamer aangenomen 12-11-2026 zonder amendement op de energiebelasting (amendement 46 verworpen), Eerste Kamer aangenomen 15-12-2026, Stb. 2026, 484 (gelezen 24-12-2026); tarieventabel Belastingdienst toont op 24-12-2026 nog geen 2027",
-   "stroom1": 8.8,
-   "stroom2": 6.78,
-   "stroom3": 3.78,
-   "gas1": 61.63,
+   "_quelle": "Staatscourant 2026, 41510 (22-12-2026), tarieven art. 59 Wbm vanaf 1-1-2027, excl. btw; vermindering: Rijksoverheid, opbouw energierekening; gelezen 30-12-2026",
+   "stroom1": 8.802,
+   "stroom2": 6.782,
+   "stroom3": 3.779,
+   "gas1": 61.628,
    "gas2": 35.01,
    "vermindering_eur": 519.58
   },
@@ -873,6 +875,14 @@
     "nl": "Eerste Kamer: Belastingplan 2027 (37.022), aangenomen op 15 december 2026, Staatsblad 2026, 484"
    }
   },
+  "stcrtEb2027": {
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-41510.html",
+   "label": {
+    "de": "Staatscourant 2026, 41510: Tarife der Energiebelasting ab 1. Januar 2027 (niederländisch)",
+    "en": "Staatscourant 2026, 41510: energy tax rates from 1 January 2027 (in Dutch)",
+    "nl": "Staatscourant 2026, 41510: tarieven energiebelasting vanaf 1 januari 2027"
+   }
+  },
   "sleutel2027": {
    "url": "https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/Fiscale-sleuteltabel-2027-incl-correctie-tarieven-energiebelasting-zelfstandigenaftrek.pdf",
    "label": {
@@ -919,6 +929,14 @@
     "de": "RVO: ISDE, was sich 2026 ändert",
     "en": "RVO: ISDE, what changes in 2026",
     "nl": "RVO: ISDE, wat wijzigt er in 2026"
+   }
+  },
+  "stcrtIsde2027": {
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-40906.html",
+   "label": {
+    "de": "Staatscourant 2026, 40906: Änderung der ISDE ab 1. Januar 2027 (niederländisch)",
+    "en": "Staatscourant 2026, 40906: ISDE changes from 1 January 2027 (in Dutch)",
+    "nl": "Staatscourant 2026, 40906: wijziging ISDE per 1 januari 2027"
    }
   },
   "rvoIsde2027": {

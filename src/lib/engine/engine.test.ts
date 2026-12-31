@@ -4,13 +4,15 @@ import { prixFinal, spotEnSousUnite, cout, fixeMensuel } from './prix';
 import { stats, moyennesHoraires, meilleureFenetre, coutAppareil, recharge, dynamiqueContreFixe, jourLocal, heureLocale, creneauxDuJour, type Creneau } from './quarts';
 import { zerlegen, umlagenDe, gasPrijs, verminderingMonat, preisFn } from './tarif';
 import { tageAus, serieAus, vollstaendig, addTage } from './tage';
-import { P as PAR } from './params';
+import { zetEb, P as PAR } from './params';
 import { markt, CBS } from './markt';
 
 // Jour d'essai : 2026-10-21 (CEST, UTC+2) — minuit local = 22:00 UTC la veille.
 const T0 = Date.UTC(2026, 9, 20, 22, 0);
 const jour = (f: (i: number) => number, n = 96, t0 = T0): Creneau[] => Array.from({ length: n }, (_, i) => [t0 + i * 900000, f(i)]);
 
+// Vaste datum : de tests rekenen met de tarieven 2026, ook na de overgang van 1 januari 2027.
+zetEb(Date.parse('2026-12-30T12:00:00Z'));
 describe('prix final', () => {
   it('1 EUR/MWh = 0,1 ct/kWh ; change PLN', () => {
     expect(spotEnSousUnite(100)).toBeCloseTo(10, 9);
@@ -160,6 +162,12 @@ describe('tage et marché', () => {
       expect(m.tage.every((t) => t.v.length >= 92 && t.v.length <= 100)).toBe(true);
     });
   }
+  it('energiebelasting NL : bascule au 1er janvier 2027, heure néerlandaise', () => {
+    zetEb(Date.parse('2026-12-31T22:59:59Z')); expect(PAR.nl.eb_stroom_eur_kwh).toBe(0.09161);
+    zetEb(Date.parse('2026-12-31T23:00:00Z'));
+    expect([PAR.nl.eb_jaar, PAR.nl.eb_stroom_eur_kwh, PAR.nl.eb_gas_eur_m3, PAR.nl.vermindering_eur]).toEqual([2027, 0.08802, 0.61628, 519.58]);
+    zetEb(Date.parse('2026-12-30T12:00:00Z')); expect(PAR.nl.eb_gas_eur_m3).toBe(0.60066);
+  });
   it('CBS : mois récents, incl. et excl. btw cohérents avec 21 %', () => {
     const last = CBS.maanden.at(-1)!;
     expect(last.incl.gasEb!).toBeCloseTo(last.excl.gasEb! * 1.21, 3);
