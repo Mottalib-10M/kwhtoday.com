@@ -7,7 +7,7 @@
  * classe une date qui ne suit pas le contenu parmi les « fausses dates ». La date vient désormais de git.
  *
  * Lancé avant chaque build (« prebuild »). Dépôt complet : date du dernier commit qui touche src/, data/ ou
- * public/data/, ce fichier exclu. Clone superficiel (CI, fetch-depth 1) ou pas de git : on garde la date déjà
+ * public/data/, ce fichier et src/styles exclus (un commit de style n'est pas une relecture). Clone superficiel (CI, fetch-depth 1) ou pas de git : on garde la date déjà
  * enregistrée, faute de mieux ; elle a été écrite au dernier build local.
  * Usage : node scripts/date-maj.mjs [--test]
  */
@@ -23,7 +23,7 @@ export function dateGit() {
   if (!chemins.length) return '';
   // kwhtoday : les relevés automatiques (prix SMARD, EUR/PLN, CBS, meta) ne sont pas un changement du texte ;
   // leur date est affichée à part (« Preise …, geladen am », tirée de meta.json).
-  const horsTexte = [FICHIER, 'src/data/prices', 'src/data/meta.json', 'src/data/fx-eur-pln.json', 'src/data/cbs-nl.json'].map((f) => `':!${f}'`).join(' ');
+  const horsTexte = [FICHIER, 'src/styles', 'src/data/prices', 'src/data/meta.json', 'src/data/fx-eur-pln.json', 'src/data/cbs-nl.json'].map((f) => `':!${f}'`).join(' ');
   return sh(`git log -1 --format=%cs -- ${chemins.join(' ')} ${horsTexte}`);
 }
 
